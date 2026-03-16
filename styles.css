@@ -1,0 +1,96 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.category-card {
+    transition: var(--transition);
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+}
+
+.category-card:hover h3 {
+    color: rgb(34, 211, 238);
+}
+
+#products-grid > div {
+    transition: var(--transition);
+}
+
+#products-grid > div:hover {
+    border-color: rgb(51, 65, 85);
+    transform: translateY(-2px);
+}
+
+.add-to-cart-btn {
+    transition: var(--transition);
+}
+
+.add-to-cart-btn:hover {
+    transform: scale(1.05);
+}
+
+#toast {
+    transition: opacity 0.3s ease-in-out;
+    z-index: 50;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgb(15, 23, 42);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgb(51, 65, 85);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgb(71, 85, 105);
+}
+
+@media (max-width: 640px) {
+    #categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    #products-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    nav {
+        padding: 1rem 1rem;
+    }
+    
+    main {
+        padding: 2rem 1rem;
+    }
+}
